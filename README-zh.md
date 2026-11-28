@@ -14,7 +14,7 @@ Claude Code 的 skill 和 mod。
 
 它们会调用其他 skill：`sol-loop`、`oai-sol-review`、`agy-review`、`file-pr`、`babysit-pr`。
 
-安装：把 `skills/<名字>` 复制到 `~/.claude/skills/<名字>`。
+每个 `SKILL.md` 都很短，细节在 `references/`。安装：把 `skills/<名字>` 复制到 `~/.claude/skills/<名字>`。
 
 ## Mod
 

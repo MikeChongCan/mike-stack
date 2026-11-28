@@ -14,7 +14,7 @@ Say the trigger words in a prompt to start a skill.
 
 They call other skills: `sol-loop`, `oai-sol-review`, `agy-review`, `file-pr`, `babysit-pr`.
 
-Install: copy `skills/<name>` to `~/.claude/skills/<name>`.
+Each main `SKILL.md` is brief; details are in `references/`. Install: copy `skills/<name>` to `~/.claude/skills/<name>`.
 
 ## Mods
 
