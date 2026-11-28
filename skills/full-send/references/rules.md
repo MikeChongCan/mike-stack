@@ -74,7 +74,7 @@ Ask only when you cannot continue alone:
 - You cannot prove the change.
 - The merge gate cannot pass, and you cannot fix that yourself. This includes
   a required human approval: an AI review cannot give it.
-- The next step is outside the grant above: deleting data, touching production,
+- The next step is outside the grant in `SKILL.md`: deleting data, touching production,
   changing things outside the repo, closing a PR, or force-pushing any other
   branch.
 - The goal is ambiguous in a way that changes the result.

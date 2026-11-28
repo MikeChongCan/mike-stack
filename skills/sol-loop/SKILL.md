@@ -15,11 +15,13 @@ base rules, the reviewer brief, how to answer findings, and the stop rules.
 ## Rules
 
 - **Budget:** 1 Sol round when tests or real-app QA cover the change, 3
-  when not. Up to 2 / 5 only for security, auth, data loss, or concurrency
-  with an open blocker or should, or when the user asks. A blocker or
-  should fix always earns one confirming round. Only nits: stop.
+  when not. Up to 2 / 5 only for security, permissions, auth, data loss, or
+  state/concurrency with an open blocker or should backed by evidence, or
+  when the user asks. A blocker or
+  should fix always earns one confirming round. Only nits: stop. Declined
+  nits and comment, doc, or format-only fixes need no new round.
 - **agy-review is required:** one round, in parallel with Sol round 1, same
-  diff and brief. Fails: retry once with its fallback model, then the loop
+  diff, intent, out-of-scope, and severity scale (use its own flags). Fails: retry once with its fallback model, then the loop
   is stuck, not agreed. Not in the Sol budget.
 - **One Sol reviewer at a time.** Reviewers are read-only and start no
   subagents. Timeout or error is not approval. Restart once; a second
