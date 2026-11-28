@@ -10,7 +10,7 @@ Claude Code 的 skill 和 mod。
 
 - `full-send`：从改动一路自动做到 PR 合并。先证明改动有效，跑 `sol-loop`，开 PR，盯 CI 和 bot，过了 merge 门槛就合并。
 - `full-stop`：和 `full-send` 一样，但停在 PR 可合并的状态，从不合并。
-- `sol-loop`：小型评审循环。GPT Sol（通过 `oai-sol-review`）和一轮 Gemini（通过 `agy-review`）评审 diff。每条问题先证明再修，轮数预算很小。
+- `sol-loop`：小型评审循环。GPT Sol（通过 `oai-sol-review`）和一轮必跑的 Gemini（通过 `agy-review`）评审 diff。没有 `agy-review` 这一轮，循环不能通过。每条问题先证明再修，轮数预算很小。
 
 它们会调用其他 skill：`sol-loop`、`oai-sol-review`、`agy-review`、`file-pr`、`babysit-pr`。
 

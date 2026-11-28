@@ -10,7 +10,7 @@ Say the trigger words in a prompt to start a skill.
 
 - `full-send`: works alone from the change to a merged PR. It proves the change, runs `sol-loop`, files the PR, watches CI and bots, and merges when the merge gate passes.
 - `full-stop`: same as `full-send`, but stops with the PR ready. It never merges.
-- `sol-loop`: a small review loop. GPT Sol (through `oai-sol-review`) and one Gemini round (through `agy-review`) review the diff. Each finding must be proven before it is fixed. The round budget is small.
+- `sol-loop`: a small review loop. GPT Sol (through `oai-sol-review`) and one required Gemini round (through `agy-review`) review the diff. The loop cannot pass without the `agy-review` round. Each finding must be proven before it is fixed. The round budget is small.
 
 They call other skills: `sol-loop`, `oai-sol-review`, `agy-review`, `file-pr`, `babysit-pr`.
 

@@ -1,6 +1,6 @@
 ---
 name: sol-loop
-description: Use when the user says "sol loop".
+description: Use when the user says "sol loop". Review loop with GPT Sol (oai-sol-review) plus one required agy-review (Gemini) round.
 ---
 
 # sol-loop
@@ -26,9 +26,9 @@ of scope creep and don't be scared to push back.
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
 - One Sol reviewer at a time. Sol must not start subagents or reviewers.
-- Always add exactly one Gemini round, in parallel with Sol round 1 (more
-  only if the user asks). See
-  "Gemini round". It does not count toward the Sol budget.
+- `agy-review` is required: exactly one Gemini round, in parallel with Sol
+  round 1 (more only if the user asks). See "Gemini round". It does not
+  count toward the Sol budget. The loop cannot end as agreed without it.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 - Write progress and the final report to the user in Chinese (zh). Keep
   reviewer briefs, PR/MR titles, descriptions, and comments in English.
@@ -126,13 +126,15 @@ out-of-scope, and severity scale as the Sol brief.
 Put its findings in the same ledger with ids `G1`, `G2`… and answer them
 as in step 3. If you change behavior code for a `G` finding, the Sol
 approval no longer covers the diff: run one more Sol round (step 4). If
-`agy` fails or the model is not available, say so in the report. Do not
-use a different model and do not call it approval.
+`agy` fails, retry once with the `agy-review` fallback model. If that also
+fails, the loop is stuck, not agreed: report the blocker. Do not use a
+model outside `agy-review` and do not call it approval.
 
 ## 5. Stop and ship
 
-Agreed: APPROVE on the current behavior diff, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
+Agreed: Sol APPROVE on the current behavior diff, the `agy-review` round
+done and its findings answered, no blocker or should open, no concern of
+your own. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval.
 
@@ -144,5 +146,5 @@ blurb:
 
 Add `on <effort>` only if verified.
 
-Report (in Chinese): Sol rounds and model, Gemini rounds and verdict, what Sol changed, diff size before/after, fixed and
+Report (in Chinese): Sol rounds and model, `agy-review` model and findings, what Sol changed, diff size before/after, fixed and
 declined findings with reasons, usage if exposed (else say not), pushed or not.
