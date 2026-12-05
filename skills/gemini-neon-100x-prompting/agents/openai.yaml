@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gemini Neon 100x Prompting"
+  short_description: "Write 100x briefs for Gemini 4 Neon with hard guardrails"
+  default_prompt: "Use $gemini-neon-100x-prompting to write a Neon brief for this task."
